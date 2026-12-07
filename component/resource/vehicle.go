@@ -143,7 +143,7 @@ func (h *HTTPVehicle) Read(ctx context.Context, oldHash utils.HashType) (buf []b
 	}
 	resp, err := mihomoHttp.HttpRequest(ctx, h.url, http.MethodGet, header, nil, mihomoHttp.WithSpecialProxy(h.proxy))
 	if err != nil {
-		log.Warnln("[Provider] HTTP fetch failed url=%s proxy=%q error=%v", urlSummary, h.proxy, err)
+		log.Warnln("[Provider] HTTP fetch failed url=%s proxy=%q error=%s", urlSummary, h.proxy, safeFetchError(err))
 		return
 	}
 	defer resp.Body.Close()
@@ -182,6 +182,16 @@ func (h *HTTPVehicle) Read(ctx context.Context, oldHash utils.HashType) (buf []b
 
 // safeURLSummary keeps routing diagnostics useful without logging credentials,
 // path contents, or query values from subscription URLs.
+// safeFetchError drops the request URL that net/http embeds in its errors; only
+// the password is masked there, so path and query tokens would reach the log.
+func safeFetchError(err error) string {
+	var urlErr *url.Error
+	if errors.As(err, &urlErr) {
+		return urlErr.Op + ": " + urlErr.Err.Error()
+	}
+	return err.Error()
+}
+
 func safeURLSummary(raw string) string {
 	parsed, err := url.Parse(raw)
 	if err != nil {
