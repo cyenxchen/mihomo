@@ -195,12 +195,13 @@ releases: $(gz_releases) $(zip_releases)
 vet:
 	go test ./...
 
-lint:
-	golangci-lint run ./...
+lint: fork-lint
 
 clean:
 	rm $(BINDIR)/*
 
 CLANG ?= clang-14
 CFLAGS := -O2 -g -Wall -Werror $(CFLAGS)
+
+include fork.mk
 

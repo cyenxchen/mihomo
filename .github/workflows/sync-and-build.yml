@@ -98,8 +98,10 @@ jobs:
           # 上游 MetaCubeX/go 的 1.26 分支可能已合入该修复，此时 patch 会报 "previously applied"，--forward 会跳过，|| true 避免步骤失败
           patch --verbose -p 1 --forward < $GITHUB_WORKSPACE/.github/patch/issue77930.patch || echo "issue77930 patch already applied or no longer needed, skipping"
 
-      - name: Test custom source
-        run: CGO_ENABLED=0 go test ./adapter/outboundgroup ./config ./hub/executor ./component/netenv ./hub/route ./dns ./tunnel -count=1
+      - name: Check custom source
+        env:
+          UPSTREAM_TAG: ${{ needs.check-upstream.outputs.upstream_tag }}
+        run: make check
 
       - name: Publish prepared source
         id: publish

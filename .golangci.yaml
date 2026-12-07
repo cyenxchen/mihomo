@@ -1,17 +1,41 @@
-linters:
-  disable-all: true
-  enable:
-    - gofumpt
-    - staticcheck
-    - govet
-    - gci
+version: "2"
 
-linters-settings:
-  gci:
-    custom-order: true
-    sections:
-      - standard
-      - prefix(github.com/metacubex/mihomo)
-      - default
-  staticcheck:
-    go: '1.19'
+linters:
+  default: none
+  enable:
+    - forbidigo
+    - govet
+    - importas
+    - staticcheck
+  settings:
+    forbidigo:
+      analyze-types: true
+      forbid:
+        - pattern: ^net\.(DefaultResolver|Lookup\w+|Resolve(TCP|UDP|IP)Addr)$
+          msg: resolve domains through component/resolver; the stdlib resolver bypasses DNS policy and is guarded by a panic in main.go
+    importas:
+      alias:
+        - pkg: github.com/metacubex/mihomo/constant
+          alias: C
+        - pkg: github.com/metacubex/mihomo/common/net
+          alias: N
+        - pkg: github.com/metacubex/mihomo/constant/provider
+          alias: P
+    staticcheck:
+      checks: ["all", "-ST*", "-QF*"]
+
+formatters:
+  enable:
+    - gci
+    - gofumpt
+  settings:
+    gci:
+      custom-order: true
+      sections:
+        - standard
+        - prefix(github.com/metacubex/mihomo)
+        - default
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
