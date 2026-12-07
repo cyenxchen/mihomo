@@ -23,7 +23,7 @@ func TestPoolCloneFromSelfPreservesState(t *testing.T) {
 				t.Fatal(err)
 			}
 			if persistent {
-				db, err := bbolt.Open(filepath.Join(t.TempDir(), "cache.db"), 0600, &bbolt.Options{Timeout: time.Second, NoStatistics: true})
+				db, err := bbolt.Open(filepath.Join(t.TempDir(), "cache.db"), 0o600, &bbolt.Options{Timeout: time.Second, NoStatistics: true})
 				if err != nil {
 					t.Fatal(err)
 				}
