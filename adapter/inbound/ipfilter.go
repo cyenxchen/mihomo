@@ -9,8 +9,10 @@ import (
 	C "github.com/metacubex/mihomo/constant"
 )
 
-var lanAllowedIPs atomic.TypedValue[[]netip.Prefix]
-var lanDisAllowedIPs atomic.TypedValue[[]netip.Prefix]
+var (
+	lanAllowedIPs    atomic.TypedValue[[]netip.Prefix]
+	lanDisAllowedIPs atomic.TypedValue[[]netip.Prefix]
+)
 
 func SetAllowedIPs(prefixes []netip.Prefix) {
 	lanAllowedIPs.Store(slices.Clone(prefixes))

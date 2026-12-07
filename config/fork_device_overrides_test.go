@@ -109,7 +109,6 @@ device-overrides:
 				t.Fatal("missing warning for legacy client")
 			}
 		}
-
 	})
 	for _, name := range []string{"", "Home gateway"} {
 		expanded, err := ExpandDeviceOverrides([]byte(source), "android", name)

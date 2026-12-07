@@ -49,6 +49,7 @@ func forkSubnetUnknownTimeout(raw map[string]any) (time.Duration, error) {
 }
 func (s *Subnet) UnknownTimeout() time.Duration { return s.unknownTimeout }
 func (s *Subnet) UnknownTimedOut() bool         { s.mu.RLock(); defer s.mu.RUnlock(); return s.unknownTimedOut }
+
 func ForkSubnetMembers(raw map[string]any, validateUser bool) ([]string, error) {
 	if _, err := forkSubnetUnknownTimeout(raw); err != nil {
 		return nil, err

@@ -4,9 +4,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/metacubex/mihomo/tunnel"
+
 	"github.com/metacubex/http"
 	"github.com/metacubex/http/httptest"
-	"github.com/metacubex/mihomo/tunnel"
 )
 
 func TestDecodeEmbedModeConfigPatch(t *testing.T) {
